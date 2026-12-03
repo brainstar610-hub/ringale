@@ -1,0 +1,33 @@
+{
+  "name": "ringalo-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ringalo Android project built with Capacitor and the existing HTML app",
+  "scripts": {
+    "assets:prepare": "node scripts/prepare-assets.mjs",
+    "icons:android": "capacitor-assets generate --android",
+    "android:permissions": "node scripts/patch-android-manifest.mjs",
+    "cap:sync": "npm run assets:prepare && npm run android:permissions && cap sync android",
+    "android": "npm run cap:sync && cap open android",
+    "android:run": "npm run cap:sync && cap run android",
+    "android:build": "npm run cap:sync && node scripts/gradle.mjs assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/app": "^7.0.2",
+    "@capacitor/haptics": "^7.0.2",
+    "@capacitor/keyboard": "^7.0.2",
+    "@capacitor/status-bar": "^7.0.2",
+    "peerjs": "1.5.4",
+    "@emailjs/browser": "^4.4.1",
+    "@capacitor/splash-screen": "^7.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "@capacitor/assets": "^3.0.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
